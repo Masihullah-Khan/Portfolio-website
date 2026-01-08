@@ -1,0 +1,911 @@
+/* ========== UI polish, accessibility & improved dark-mode (append near end) ========== */
+
+/* design tokens */
+:root {
+    --bg: var(--light);
+    --text: var(--secondary);
+    --muted-text: var(--muted);
+    --card: var(--card-bg);
+    --card-dark: var(--card-bg-dark);
+}
+
+/* glass header */
+header {
+    backdrop-filter: blur(6px);
+    background-color: rgba(248, 250, 252, 0.75);
+    /* light glass */
+}
+
+body.dark-mode header {
+    background-color: rgba(10, 14, 22, 0.5);
+    /* dark glass */
+}
+
+/* Dark-mode stronger text guarantees (covers nested elements) */
+body.dark-mode,
+body.dark-mode * {
+    color: inherit;
+}
+
+body.dark-mode {
+    --bg: var(--dark);
+    --text: var(--light);
+    --muted-text: var(--muted-dark);
+    --card: var(--card-bg-dark);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* ensure card and section texts are readable */
+.skill-card,
+.project-card,
+.contact-form,
+.about-text,
+.section {
+    background: var(--card);
+    color: var(--text);
+}
+
+/* specific text overrides that were still light */
+.skill-card h3,
+.skill-card p,
+.about-text h3,
+.about-text p,
+.project-info h3,
+.project-info p,
+.section-title h2 {
+    color: var(--text);
+}
+
+/* tag / badges */
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.tag {
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--primary);
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+body.dark-mode .tag {
+    background: rgba(147, 197, 253, 0.08);
+    color: var(--primary-light);
+}
+
+/* dark-mode toggle styled */
+.dark-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-left: 1rem;
+    user-select: none;
+}
+
+.dark-mode-toggle input[type="checkbox"] {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.dark-mode-toggle label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .25rem .5rem;
+    border-radius: 999px;
+    background: transparent;
+    font-size: .9rem;
+    color: var(--secondary);
+}
+
+.dark-mode-toggle .switch {
+    width: 42px;
+    height: 24px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 999px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.dark-mode-toggle .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+body.dark-mode .dark-mode-toggle .switch {
+    background: #07305a;
+}
+
+body.dark-mode .dark-mode-toggle .knob {
+    transform: translateX(18px);
+}
+
+/* show Sun in light mode, Moon in dark mode */
+.dark-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.theme-icon {
+    display: none;
+    font-size: 1rem;
+    transition: color .18s ease;
+    color: var(--secondary);
+}
+
+.dark-mode-toggle .theme-icon.sun {
+    display: inline-block;
+}
+
+body.dark-mode .dark-mode-toggle .theme-icon.sun {
+    display: none;
+}
+
+body.dark-mode .dark-mode-toggle .theme-icon.moon {
+    display: inline-block;
+    color: var(--primary-light);
+}
+
+/* ensure the clickable area is clear */
+.theme-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    cursor: pointer;
+    padding: .25rem;
+    border-radius: 6px;
+}
+
+/* focus-visible for keyboard users */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* nav active link */
+.nav-links a.active,
+.nav-links a:focus,
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* improve card hover on dark/light */
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.12);
+}
+
+/* responsive nav improvements */
+.nav-links {
+    transition: transform .28s ease;
+}
+
+.nav-links.active {
+    transform: translateX(0);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ========== Global styles ========== */
+:root {
+    --primary: #2563eb;
+    --primary-light: #93c5fd;
+    --secondary: #1e293b;
+    --accent: #e11d48;
+    --light: #f8fafc;
+    --dark: #0f172a;
+    --transition: all 0.3s ease;
+
+    /* new variables for better dark mode */
+    --card-bg: #ffffff;
+    --card-bg-dark: #0b1220;
+    --muted: #64748b;
+    --muted-dark: #94a3b8;
+    --input-bg: #ffffff;
+    --input-bg-dark: #06121b;
+    --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    --card-shadow-dark: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark mode styles with smooth transition */
+body.dark-mode {
+    background-color: var(--dark);
+    color: var(--light);
+    transition: var(--transition);
+}
+
+/* Dark mode styles with smooth transition */
+body.dark-mode {
+    background-color: var(--dark);
+    color: var(--light);
+    transition: var(--transition);
+}
+
+/* Dark-mode overrides for components that were hardcoded light */
+body.dark-mode header,
+body.dark-mode .navbar {
+    background-color: #071023;
+    /* slightly lighter than --dark for contrast */
+    box-shadow: none;
+}
+
+body.dark-mode .logo {
+    color: var(--primary-light);
+}
+
+body.dark-mode .nav-links {
+    background-color: transparent;
+}
+
+body.dark-mode .nav-links a {
+    color: var(--light);
+}
+
+body.dark-mode .nav-links a::after {
+    background: var(--primary-light);
+}
+
+body.dark-mode .hero h1 {
+    color: var(--light);
+}
+
+body.dark-mode .hero p {
+    color: var(--muted-dark);
+}
+
+/* Cards, project, contact form, about panel, etc. */
+body.dark-mode .skill-card,
+body.dark-mode .project-card,
+body.dark-mode .contact-form,
+body.dark-mode .about-text,
+body.dark-mode .project-info {
+    background: var(--card-bg-dark);
+    color: var(--light);
+    box-shadow: var(--card-shadow-dark);
+}
+
+body.dark-mode .skill-card .skill-icon,
+body.dark-mode .project-links a,
+body.dark-mode .contact-icon {
+    color: var(--primary-light);
+}
+
+body.dark-mode .project-info p,
+body.dark-mode .about-text p {
+    color: var(--muted-dark);
+}
+
+/* Form controls */
+body.dark-mode .form-control {
+    background: var(--input-bg-dark);
+    border-color: rgba(255, 255, 255, 0.06);
+    color: var(--light);
+}
+
+body.dark-mode textarea.form-control {
+    color: var(--light);
+}
+
+/* Images - subtle tweak so they don't look blown out on dark bg */
+body.dark-mode .hero-image img,
+body.dark-mode .about-image img,
+body.dark-mode .project-image img {
+    filter: brightness(0.96) contrast(1.02);
+}
+
+/* Hover states adjusted for dark */
+body.dark-mode .skill-card:hover,
+body.dark-mode .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--secondary);
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: var(--light);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--secondary);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    bottom: -5px;
+    left: 0;
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 3rem;
+    margin-top: 80px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    transform: translateY(-10px);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--secondary);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    border: 2px solid var(--primary);
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    margin-left: 1rem;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* About Section */
+.section {
+    padding: 6rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--dark);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 3px;
+    background: var(--primary);
+    bottom: -10px;
+    left: 20%;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+}
+
+/* Skills Section */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.skill-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.skill-card h3 {
+    margin-bottom: 1rem;
+}
+
+/* Projects Section */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.project-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.project-info {
+    padding: 1.5rem;
+}
+
+.project-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.project-info p {
+    margin-bottom: 1rem;
+    color: var(--secondary);
+}
+
+.project-links a {
+    display: inline-block;
+    margin-right: 1rem;
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.project-links a:hover {
+    color: var(--accent);
+}
+
+/* Contact Section */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.contact-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--primary-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--light);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        transition: var(--transition);
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding-top: 2rem;
+    }
+
+    .hero-image {
+        margin-top: 2rem;
+        order: -1;
+    }
+
+    .btn-outline {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+
+    .about-content {
+        flex-direction: column;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ensure dark-mode overrides come after the rest of the stylesheet so they win */
+body.dark-mode .section-title h2,
+body.dark-mode .about-text h3,
+body.dark-mode .skill-card h3,
+body.dark-mode .project-info h3,
+body.dark-mode .project-info p,
+body.dark-mode .about-text p,
+body.dark-mode .skill-card,
+body.dark-mode .project-card,
+body.dark-mode .section {
+    color: var(--light);
+}
+
+/* keep the decorative underline visible on dark */
+body.dark-mode .section-title h2::after {
+    background: var(--primary-light);
+}
+
+/* mobile nav (overrides the mobile-specific .nav-links rule) */
+body.dark-mode .nav-links {
+    background-color: var(--dark) !important;
+}
+
+/* make sure text inputs/labels inside cards remain readable */
+body.dark-mode .contact-form,
+body.dark-mode .contact-form label,
+body.dark-mode .contact-form .form-control {
+    color: var(--light);
+}
+
+/* stronger link contrast where needed */
+body.dark-mode .project-links a,
+body.dark-mode .nav-links a {
+    color: var(--primary-light);
+}
+
+/* Toggle: smooth knob + icon crossfade */
+.dark-mode-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.theme-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .125rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* visual switch track and knob */
+.switch {
+    width: 44px;
+    height: 26px;
+    background: #e6eefb;
+    border-radius: 999px;
+    display: inline-block;
+    position: relative;
+    transition: background .28s cubic-bezier(.2, .9, .3, 1);
+    box-shadow: inset 0 0 0 1px rgba(2, 6, 23, 0.03);
+}
+
+.knob {
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    box-shadow: 0 3px 8px rgba(2, 6, 23, 0.12);
+    transition: transform .32s cubic-bezier(.2, .9, .3, 1), left .32s ease;
+    will-change: transform;
+    transform: translateX(0);
+}
+
+/* move knob when dark */
+body.dark-mode .switch {
+    background: #07305a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+body.dark-mode .knob {
+    transform: translateX(18px);
+}
+
+/* icon crossfade & scale */
+.theme-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(.9);
+    transition: opacity .22s ease, transform .32s cubic-bezier(.2, .9, .3, 1);
+    pointer-events: none;
+    opacity: 0;
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* sun left, visible in light mode */
+.theme-icon.sun {
+    left: calc(100% + 8px);
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+/* moon right, visible only in dark mode */
+.theme-icon.moon {
+    right: calc(100% + 8px);
+    opacity: 0;
+    transform: translateY(-50%) scale(.9);
+    color: var(--primary-light);
+}
+
+body.dark-mode .theme-icon.sun {
+    opacity: 0;
+    transform: translateY(-50%) scale(.7);
+}
+
+body.dark-mode .theme-icon.moon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+/* small visual polish while animating (optional) */
+.dark-mode-toggle.animating .knob {
+    transition-timing-function: cubic-bezier(.15, .95, .25, 1);
+}
+
+.dark-mode-toggle.animating .theme-icon {
+    transition-timing-function: cubic-bezier(.15, .95, .25, 1);
+}
